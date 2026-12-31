@@ -1,0 +1,42 @@
+# Android / Gradle
+*.iml
+.gradle/
+.kotlin/
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+local.properties
+/.idea/
+.DS_Store
+
+# Artefactos e binários gerados
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+bin/
+gen/
+out/
+release/
+app/release/
+
+# Assinatura — nunca commitar
+*.keystore
+*.jks
+signing.properties
+/signing/
+.env
+
+# Modelos de IA descarregados/importados pelo utilizador
+*.litertlm
+*.task
+*.tflite
+
+# Catálogo gerado localmente (ver docs/catalogo-tarifario.md)
+catalog.json
+catalog.json.gz
+collect-report.json
+__pycache__/

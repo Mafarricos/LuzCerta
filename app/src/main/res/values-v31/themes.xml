@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Splash Android 12+: logotipo LuzCerta sobre azul-marinho. -->
+    <style name="Theme.LuzCerta" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/luzcerta_navy</item>
+        <item name="android:statusBarColor">@color/luzcerta_navy</item>
+        <item name="android:navigationBarColor">@color/luzcerta_navy</item>
+        <item name="android:windowSplashScreenBackground">@color/luzcerta_navy</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_luzcerta_logo</item>
+    </style>
+</resources>

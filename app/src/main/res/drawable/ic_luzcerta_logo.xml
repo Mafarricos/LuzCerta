@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Logotipo LuzCerta para cabeçalho/splash: mesma marca do ícone adaptativo
+  sobre fundo arredondado azul-marinho (coerência visual na app).
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#0A1F33"
+        android:pathData="M22,4 h64 a18,18 0 0,1 18,18 v64 a18,18 0 0,1 -18,18 h-64 a18,18 0 0,1 -18,-18 v-64 a18,18 0 0,1 18,-18 z" />
+    <path
+        android:pathData="M30.5,75.5 A29,29 0 1,1 77.5,75.5"
+        android:strokeWidth="7"
+        android:strokeColor="#22D3EE"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M61,24 L37,59 L50.5,59 L44.5,84 L73,47.5 L58.5,47.5 Z" />
+    <!-- Selo de certeza: visto sobre círculo ciano -->
+    <path
+        android:fillColor="#22D3EE"
+        android:strokeWidth="3"
+        android:strokeColor="#0A1F33"
+        android:pathData="M76,68 a10.5,10.5 0 1,0 0.001,0 Z" />
+    <path
+        android:pathData="M70,78 L74,82 L81.5,73.5"
+        android:strokeWidth="4"
+        android:strokeColor="#0A1F33"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000" />
+</vector>

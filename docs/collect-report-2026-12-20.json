@@ -1,0 +1,59 @@
+{
+ "generatedAt": "2026-12-20T12:14:53Z",
+ "sources": [
+  {
+   "source": "ERSE",
+   "url": "https://simuladorprecos.erse.pt/Admin/csvs/20261218%20144947%20CSV.zip",
+   "updatedAt": "2026-12-18",
+   "offers": 9582,
+   "indexedEstimatesExcluded": 946,
+   "rejectedRows": 5594,
+   "suppliers": 19
+  },
+  {
+   "source": "Galp",
+   "url": "https://www.galp.com/pt/casa/system/files/2026-09/galp-plano-flexivel-tabela-precos-descontos-0926.pdf",
+   "offers": 20
+  }
+ ],
+ "failures": [
+  {
+   "source": "Coopérnico",
+   "error": "robots.txt não permite https://www.coopernico.org/faq"
+  },
+  {
+   "source": "Repsol",
+   "error": "HTTP Error 418: I'm a teapot"
+  }
+ ],
+ "omie": {
+  "averageEurMwh": 157.4533630952381,
+  "days": 7,
+  "firstDate": "2026-12-14",
+  "lastDate": "2026-12-20",
+  "sourceUrl": "https://www.omie.es/en/market-results/daily/daily-market/day-ahead-price"
+ },
+ "offers": 9602,
+ "suppliers": [
+  "Alfa Energia",
+  "Audax",
+  "EDP Comercial",
+  "EZU Energia",
+  "Endesa",
+  "Galp",
+  "Goldenergy",
+  "Iberdrola",
+  "JafPlus",
+  "Luzboa",
+  "MEO Energia",
+  "Nabalia Energia",
+  "NossaEnergia",
+  "Oeneo Energy",
+  "Plenitude",
+  "Portulogos",
+  "Repsol",
+  "SU Eletricidade",
+  "YesEnergy"
+ ],
+ "indexed": 20
+}
