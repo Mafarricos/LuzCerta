@@ -68,7 +68,10 @@ dispositivo. Versão atual: **0.4.8** (experimental, em desenvolvimento).
 ./gradlew installDebug        # instalar num dispositivo ligado
 ```
 
-O wrapper Gradle (8.9) está incluído; não precisas de Gradle instalado.
+Os scripts do wrapper Gradle (8.9) estão incluídos, mas o ficheiro binário
+`gradle/wrapper/gradle-wrapper.jar` ainda não entrou neste repositório
+público. Até lá, gera-o uma vez com Gradle instalado
+(`gradle wrapper --gradle-version 8.9`) ou usa o Gradle diretamente.
 Builds debug usam a debug keystore por defeito do Android. Se existir
 `../signing/signing.properties` (fora do repo, ignorado pelo git), a build
 debug usa essa keystore estável — útil para atualizar por cima sem
@@ -89,8 +92,8 @@ python3 -m unittest discover -s tools -p 'test_*.py'
   confirmares/corrigires antes de comparar.
 - Ofertas indexadas da ERSE só trazem preço estimado, sem fórmula: ficam
   fora do catálogo enriquecido e aparecem no fallback ERSE ao vivo.
-- Não há release assinada nem publicação em loja neste repositório; o CI
-  compila um APK debug sem secrets de assinatura.
+- Não há release assinada nem publicação em loja neste repositório, nem CI
+  ativo ainda: compila localmente um APK debug, sem secrets de assinatura.
 
 ## Licença e terceiros
 
