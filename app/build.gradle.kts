@@ -78,3 +78,18 @@ dependencies {
     implementation("com.google.ai.edge.litert:litert-npu-runtime-google-tensor:2.5.0")
     testImplementation("junit:junit:4.13.2")
 }
+
+// DIAG temporario CI: versoes resolvidas via anotacoes
+afterEvaluate {
+    try {
+        val cfg = configurations.getByName("debugCompileClasspath")
+        val mods = cfg.incoming.resolutionResult.allComponents
+            .map { it.moduleVersion }
+            .filter { it != null && (it.group.contains("compose") || it.group.contains("window") || it.group.contains("activity") || it.group.contains("kotlin")) }
+            .map { "${it!!.group}:${it.name}:${it.version}" }
+            .distinct().sorted()
+        mods.chunked(8).forEach { println("::notice title=DIAG deps::" + it.joinToString(" | ")) }
+    } catch (e: Exception) {
+        println("::notice title=DIAG erro::" + e.message)
+    }
+}
