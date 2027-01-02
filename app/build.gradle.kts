@@ -66,7 +66,6 @@ dependencies {
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.material3:material3")
     implementation("androidx.activity:activity-compose:1.9.3")
-    implementation("androidx.window:window:1.3.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("com.google.mlkit:text-recognition:16.0.1")
@@ -79,17 +78,16 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
 }
 
-// DIAG temporario CI: versoes resolvidas via anotacoes
-afterEvaluate {
-    try {
-        val cfg = configurations.getByName("debugCompileClasspath")
-        val mods = cfg.incoming.resolutionResult.allComponents
-            .map { it.moduleVersion }
-            .filter { it != null && (it.group.contains("compose") || it.group.contains("window") || it.group.contains("activity") || it.group.contains("kotlin")) }
-            .map { "${it!!.group}:${it.name}:${it.version}" }
-            .distinct().sorted()
-        mods.chunked(8).forEach { println("::notice title=DIAG deps::" + it.joinToString(" | ")) }
-    } catch (e: Exception) {
-        println("::notice title=DIAG erro::" + e.message)
+// Alinha runtime Compose com ui/foundation/material3 do BOM 2024.10.01:
+// dependencias transitivas (LiteRT/GenAI) puxam runtime 1.9.0, que parte a
+// compilacao contra material3 1.3.1 (WindowManager unresolved).
+configurations.configureEach {
+    resolutionStrategy {
+        force("androidx.compose.runtime:runtime:1.7.5")
+        force("androidx.compose.runtime:runtime-android:1.7.5")
+        force("androidx.compose.runtime:runtime-saveable:1.7.5")
+        force("androidx.compose.runtime:runtime-saveable-android:1.7.5")
+        force("androidx.compose.runtime:runtime-annotation:1.7.5")
+        force("androidx.compose.runtime:runtime-annotation-android:1.7.5")
     }
 }
