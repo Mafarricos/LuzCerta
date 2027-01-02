@@ -77,3 +77,17 @@ dependencies {
     implementation("com.google.ai.edge.litert:litert-npu-runtime-google-tensor:2.5.0")
     testImplementation("junit:junit:4.13.2")
 }
+
+
+// DIAG temporario CI: capturar mensagens de erro
+try {
+    val lm = (gradle as org.gradle.api.internal.GradleInternal).services
+        .get(org.gradle.internal.logging.LoggingManagerInternal::class.java)
+    lm.addOutputEventListener(org.gradle.internal.logging.events.OutputEventListener { event ->
+        val s = event.toString()
+        if ((s.contains("error", true) || s.contains("FAILED", true) || s.contains("Unresolved", true)) && !s.contains("DIAG")) {
+            println("::notice title=DIAG erro::" + s.replace("
+", " | ").take(900))
+        }
+    })
+} catch (e: Exception) { println("::notice title=DIAG listener::" + e.message) }

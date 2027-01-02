@@ -11,6 +11,11 @@ buildscript {
     dependencies {
         classpath("com.android.tools:r8:8.13.19")
     }
+    configurations.classpath {
+        resolutionStrategy {
+            force("com.android.tools:r8:8.13.19")
+        }
+    }
 }
 
 plugins {
