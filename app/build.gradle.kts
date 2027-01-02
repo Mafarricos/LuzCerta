@@ -79,15 +79,20 @@ dependencies {
 }
 
 
-// DIAG temporario CI: capturar mensagens de erro
-try {
-    val lm = (gradle as org.gradle.api.internal.GradleInternal).services
-        .get(org.gradle.internal.logging.LoggingManagerInternal::class.java)
-    lm.addOutputEventListener(org.gradle.internal.logging.events.OutputEventListener { event ->
-        val s = event.toString()
-        if ((s.contains("error", true) || s.contains("FAILED", true) || s.contains("Unresolved", true)) && !s.contains("DIAG")) {
-            println("::notice title=DIAG erro::" + s.replace("
-", " | ").take(900))
+
+// DIAG temporario CI: causa exata da falha nas anotacoes (remover apos verde)
+gradle.addListener(object : org.gradle.api.execution.TaskExecutionListener {
+    override fun beforeExecute(task: org.gradle.api.Task) {}
+    override fun afterExecute(task: org.gradle.api.Task, state: org.gradle.api.tasks.TaskState) {
+        val f = state.failure
+        if (f != null) {
+            var e: Throwable? = f
+            val msgs = mutableListOf<String>()
+            while (e != null && msgs.size < 6) {
+                msgs.add((e.javaClass.simpleName + ": " + (e.message ?: "")).replace("\n", " | ").take(300))
+                e = e.cause
+            }
+            println("::error title=DIAG " + task.path + "::" + msgs.joinToString(" >> ").take(1400))
         }
-    })
-} catch (e: Exception) { println("::notice title=DIAG listener::" + e.message) }
+    }
+})
