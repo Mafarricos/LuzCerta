@@ -91,3 +91,19 @@ configurations.configureEach {
         force("androidx.compose.runtime:runtime-annotation-android:1.7.5")
     }
 }
+
+// DIAG temporario CI: causa exata da falha via anotacoes
+gradle.buildFinished {
+    val f = failure
+    if (f != null) {
+        var c: Throwable? = f
+        var i = 0
+        while (c != null && i < 6) {
+            val msg = (c.message ?: c.toString()).replace("\n", " | ").take(900)
+            println("::notice title=DIAG falha $i::" + msg)
+            c = c.cause; i++
+        }
+    } else {
+        println("::notice title=DIAG::build ok")
+    }
+}
