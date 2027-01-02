@@ -72,6 +72,9 @@ Os scripts do wrapper Gradle (8.9) estão incluídos, mas o ficheiro binário
 `gradle/wrapper/gradle-wrapper.jar` ainda não entrou neste repositório
 público. Até lá, gera-o uma vez com Gradle instalado
 (`gradle wrapper --gradle-version 8.9`) ou usa o Gradle diretamente.
+O CI (`.github/workflows/build-apk.yml`) faz esse bootstrap no runner:
+instala Gradle 8.9, gera o wrapper se o jar faltar, corre os testes
+unitários e compila o APK debug como artefacto, sem secrets de assinatura.
 Builds debug usam a debug keystore por defeito do Android. Se existir
 `../signing/signing.properties` (fora do repo, ignorado pelo git), a build
 debug usa essa keystore estável — útil para atualizar por cima sem
@@ -92,8 +95,9 @@ python3 -m unittest discover -s tools -p 'test_*.py'
   confirmares/corrigires antes de comparar.
 - Ofertas indexadas da ERSE só trazem preço estimado, sem fórmula: ficam
   fora do catálogo enriquecido e aparecem no fallback ERSE ao vivo.
-- Não há release assinada nem publicação em loja neste repositório, nem CI
-  ativo ainda: compila localmente um APK debug, sem secrets de assinatura.
+- Não há release assinada nem publicação em loja neste repositório.
+  O CI compila um APK debug (artefacto da run) e corre os testes
+  unitários, sem secrets de assinatura; a assinatura debug estável é só local.
 
 ## Licença e terceiros
 

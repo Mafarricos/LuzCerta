@@ -76,4 +76,21 @@ dependencies {
     implementation("com.google.ai.edge.litertlm:litertlm-android:0.21.0")
     implementation("com.google.ai.edge.litert:litert-npu-runtime-google-tensor:2.5.0")
     testImplementation("junit:junit:4.13.2")
+    // org.json real nos testes JVM (o android.jar só tem stubs)
+    testImplementation("org.json:json:20240303")
+}
+
+// CI: testes unitários falhados aparecem como anotações da run (sem abrir logs).
+tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
+    testLogging { events("failed"); showExceptions = true; showCauses = true }
+    addTestListener(object : org.gradle.api.tasks.testing.TestListener {
+        override fun beforeSuite(suite: org.gradle.api.tasks.testing.TestDescriptor) {}
+        override fun beforeTest(test: org.gradle.api.tasks.testing.TestDescriptor) {}
+        override fun afterSuite(suite: org.gradle.api.tasks.testing.TestDescriptor, result: org.gradle.api.tasks.testing.TestResult) {}
+        override fun afterTest(test: org.gradle.api.tasks.testing.TestDescriptor, result: org.gradle.api.tasks.testing.TestResult) {
+            val e = result.exception
+            if (e != null) println("::error title=Teste falhado " + test.className + "." + test.name + "::" +
+                (e.javaClass.simpleName + ": " + (e.message ?: "")).replace("\n", " | ").take(600))
+        }
+    })
 }
