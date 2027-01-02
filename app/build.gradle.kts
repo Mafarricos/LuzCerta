@@ -8,7 +8,7 @@ plugins {
 
 android {
     namespace = "pt.mafarricos.luzcerta"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "pt.mafarricos.luzcerta"
@@ -62,7 +62,7 @@ android {
 }
 
 dependencies {
-    implementation(platform("androidx.compose:compose-bom:2024.10.01"))
+    implementation(platform("androidx.compose:compose-bom:2025.09.00"))
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.material3:material3")
     implementation("androidx.activity:activity-compose:1.9.3")
@@ -78,29 +78,6 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
 }
 
-// Alinha runtime Compose com ui/foundation/material3 do BOM 2024.10.01:
-// dependencias transitivas (LiteRT/GenAI) puxam runtime 1.9.0, que parte a
-// compilacao contra material3 1.3.1 (WindowManager unresolved).
-configurations.configureEach {
-    resolutionStrategy {
-        force("androidx.compose.runtime:runtime:1.7.5")
-        force("androidx.compose.runtime:runtime-android:1.7.5")
-        force("androidx.compose.runtime:runtime-saveable:1.7.5")
-        force("androidx.compose.runtime:runtime-saveable-android:1.7.5")
-        force("androidx.compose.runtime:runtime-annotation:1.7.5")
-        force("androidx.compose.runtime:runtime-annotation-android:1.7.5")
-    }
-}
 
 
 
-// DIAG temporario CI: SDK e android.jar
-afterEvaluate {
-    val sdk = android.sdkDirectory
-    println("::notice title=DIAG sdk::" + sdk.absolutePath + " platforms=" + (sdk.resolve("platforms").list()?.joinToString(",") ?: "nenhuma"))
-    listOf(34,35,36,37).forEach { v ->
-        val jar = sdk.resolve("platforms/android-$v/android.jar")
-        println("::notice title=DIAG android.jar $v::exists=" + jar.exists() + " size=" + if (jar.exists()) jar.length() else 0)
-    }
-    println("::notice title=DIAG compileSdk::" + android.compileSdk)
-}
