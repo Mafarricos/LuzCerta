@@ -92,3 +92,21 @@ configurations.configureEach {
     }
 }
 
+
+// DIAG temporario CI: linhas de erro dos logs Kotlin via anotacoes
+gradle.buildFinished {
+    if (failure != null) {
+        val roots = listOf(layout.buildDirectory.get().asFile, rootProject.layout.buildDirectory.get().asFile)
+        var shown = 0
+        roots.forEach { root ->
+            if (root.exists()) root.walkTopDown().filter { it.isFile && it.length() in 1..2_000_000 }.forEach { f ->
+                try {
+                    f.readLines().filter { it.contains("error:", true) || it.contains("Unresolved", true) || it.contains("FAILED", true) }.take(20).forEach { line ->
+                        if (shown < 25) { println("::notice title=DIAG log::" + line.replace("\n"," ").take(900)); shown++ }
+                    }
+                } catch (e: Exception) { }
+            }
+        }
+        if (shown == 0) println("::notice title=DIAG log::sem linhas de erro nos ficheiros de build")
+    }
+}
