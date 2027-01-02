@@ -1,14 +1,20 @@
+// D8/R8: o litertlm-android 0.21.0 traz class files Java 25 (major 69),
+// que o D8 embutido no AGP 8.7.2 não lê (:app:mergeExtDexDebug falha com
+// "Unsupported class file major version 69"). Pôr o R8 8.13.19 no
+// classpath do build substitui o D8/R8 embutido sem mudar AGP/Gradle/JDK
+// nem a versão do modelo/runtime LiteRT-LM.
 buildscript {
-    repositories { google(); mavenCentral() }
+    repositories {
+        google()
+        mavenCentral()
+    }
     dependencies {
-        // D8/R8 novo: litertlm 0.21.0 traz class files Java 25 (major 69),
-        // que o D8 do AGP 8.7.2 nao le.
-        classpath("com.android.tools:r8:8.13.19") { version { strictly("8.13.19") } }
+        classpath("com.android.tools:r8:8.13.19")
     }
 }
 
 plugins {
-    id("com.android.application") version "8.13.2" apply false
+    id("com.android.application") version "8.7.2" apply false
     id("org.jetbrains.kotlin.android") version "2.3.21" apply false
     id("org.jetbrains.kotlin.plugin.compose") version "2.3.21" apply false
 }
