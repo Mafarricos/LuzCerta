@@ -93,20 +93,14 @@ configurations.configureEach {
 }
 
 
-// DIAG temporario CI: linhas de erro dos logs Kotlin via anotacoes
-gradle.buildFinished {
-    if (failure != null) {
-        val roots = listOf(layout.buildDirectory.get().asFile, rootProject.layout.buildDirectory.get().asFile)
-        var shown = 0
-        roots.forEach { root ->
-            if (root.exists()) root.walkTopDown().filter { it.isFile && it.length() in 1..2_000_000 }.forEach { f ->
-                try {
-                    f.readLines().filter { it.contains("error:", true) || it.contains("Unresolved", true) || it.contains("FAILED", true) }.take(20).forEach { line ->
-                        if (shown < 25) { println("::notice title=DIAG log::" + line.replace("\n"," ").take(900)); shown++ }
-                    }
-                } catch (e: Exception) { }
-            }
-        }
-        if (shown == 0) println("::notice title=DIAG log::sem linhas de erro nos ficheiros de build")
+
+// DIAG temporario CI: SDK e android.jar
+afterEvaluate {
+    val sdk = android.sdkDirectory
+    println("::notice title=DIAG sdk::" + sdk.absolutePath + " platforms=" + (sdk.resolve("platforms").list()?.joinToString(",") ?: "nenhuma"))
+    listOf(34,35,36,37).forEach { v ->
+        val jar = sdk.resolve("platforms/android-$v/android.jar")
+        println("::notice title=DIAG android.jar $v::exists=" + jar.exists() + " size=" + if (jar.exists()) jar.length() else 0)
     }
+    println("::notice title=DIAG compileSdk::" + android.compileSdk)
 }
